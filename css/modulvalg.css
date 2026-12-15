@@ -12,3 +12,11 @@ body.mod3 section.skjul-m3 > :not(.dkres){display:none !important}
 body.mod4 .maalgruppe:not(.m4){display:none !important}
 body.mod4 section.har-m4 .oppgavebolk:not(.m4-ver):not(.bolk-m4){display:none !important}
 @media print{.modulvalg{display:none}}
+
+/* Modul 4-oppgaver: egne nummer (A1, B2 …) som ikke endrer nummereringen i boka */
+ol.oppgaver.m4nr{ padding-left: 2.7rem; }
+ol.oppgaver.m4nr > li::before{ content: attr(data-nr) "."; left: -2.7rem; width: 2.3rem; }
+ol.fasit.m4nr{ padding-left: 2.9rem; }
+ol.fasit.m4nr > li::before{ content: attr(data-nr) "."; left: -2.9rem; width: 2.5rem; }
+.fasit-m4{ margin-top: 1rem; padding-top: .4rem; border-top: 1px dashed #b8c7c5; }
+.fasit-m4 h4{ margin: .4rem 0 .2rem; color: var(--teal, #1d6b66); font-size: 1rem; }
