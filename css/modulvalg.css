@@ -1,0 +1,14 @@
+/* Modulvalg (Alt / Modul 3 / Modul 4) – 15.12.2026 */
+.modulvalg{position:sticky;top:0;z-index:50;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;
+ background:#123252;color:#fff;padding:.5rem 1rem;font:600 .95rem/1.2 system-ui,sans-serif}
+.modulvalg span{opacity:.85;margin-right:.3rem}
+.modulvalg button{font:inherit;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:.3rem .9rem;cursor:pointer}
+.modulvalg button[aria-pressed="true"]{background:#ffe58a;color:#123252;border-color:#ffe58a}
+/* Modul 3: skjul alt som er laget for modul 4 */
+body.mod3 .bolk-m4, body.mod3 .m4del, body.mod3 .maalgruppe.m4, body.mod3 .m4-ver,
+body.mod3 .skjul-m3:not(section){display:none !important}
+body.mod3 section.skjul-m3 > :not(.dkres){display:none !important}
+/* Modul 4: skjul modul 3-målene. Der et delkapittel har egne modul 4-oppgaver (.m4-ver), skjules modul 3-utgaven */
+body.mod4 .maalgruppe:not(.m4){display:none !important}
+body.mod4 section.har-m4 .oppgavebolk:not(.m4-ver):not(.bolk-m4){display:none !important}
+@media print{.modulvalg{display:none}}
