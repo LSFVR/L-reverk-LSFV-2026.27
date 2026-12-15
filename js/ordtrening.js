@@ -45,6 +45,7 @@
 
   // ---------------------------------------------------------------- én ordtrening (hel side, oppsummering eller ett delkapittel)
   function monter(rot, ALLE, valg = {}) {
+  if (window.MODULVIS) ALLE = ALLE.filter(x => window.MODULVIS.synlig(x.dk));
   const KAP = valg.kap, FAG = valg.fag, kompakt = !!valg.kompakt;
   ALLE.forEach(x => { ORDMAP[kjerne(x.o).toLowerCase()] = x.o; ORDMAP[x.o.toLowerCase()] = x.o; });
   const $ = id => rot.querySelector('#' + id);

@@ -6,6 +6,8 @@
   if (!blokk) return;
   var data; try { data = JSON.parse(blokk.textContent); } catch (e) { return; }
   var liste = data.sjekkliste; if (!liste || !liste.length) return;
+  if (window.MODULVIS) liste = liste.filter(function (dk) { return window.MODULVIS.synlig(dk.dk); });
+  if (!liste.length) return;
   var NOKKEL = 'sjekk-' + (data.fag || 'fag') + '-' + (data.kap || '');
   var VALG = [['kan', 'Jeg kan', 'v-kan'], ['litt', 'Jeg kan litt', 'v-litt'], ['ikke', 'Jeg kan ikke', 'v-ikke']];
   var lagret = {};

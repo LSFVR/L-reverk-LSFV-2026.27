@@ -1,0 +1,18 @@
+/* Les inn og podcast – 15.12.2026 */
+body.opptak { height: auto; min-height: 100%; }
+.oside { width: 100%; max-width: 900px; margin: 0 auto; padding: 1.2rem 1rem 4rem; font-size: 1.1rem; line-height: 1.5; }
+.oside h1 { color: var(--bla); margin: .2rem 0; font-size: 1.8rem; } .oside h2 { color: var(--bla); font-size: 1.3rem; margin: 0 0 .6rem; }
+.okort { background: #fff; border: 1px solid var(--kant); border-radius: 14px; padding: 1.1rem 1.2rem; margin-top: 1rem; }
+.ovalg { display: flex; flex-wrap: wrap; gap: .8rem; } .ovalg label { display: flex; flex-direction: column; font-size: .95rem; font-weight: 600; gap: .2rem; flex: 1 1 200px; min-width: 0; } .ovalg select, .okort input[type=text] { font-weight: 400; min-height: 46px; width: 100%; border: 1px solid #8a93a3; border-radius: 8px; padding: .4rem .6rem; background: #fff; font-size: 1.05rem; }
+.otype { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1rem; } .otype button { font-size: 1.15rem; font-weight: 700; padding: 1rem; border-radius: 12px; border: 2px solid var(--kant); background: #fff; cursor: pointer; color: var(--mork); text-align: left; } .otype button small { display: block; font-weight: 400; color: var(--svak); font-size: .95rem; } .otype button[aria-pressed=true] { border-color: var(--aksent); background: #e7eef8; }
+.lesetekst { font-size: calc(1.45rem * var(--s, 1)); line-height: 1.75; max-width: 38em; } .lesetekst p { margin: 0 0 1em; } .lesetekst h3 { font-size: 1.1em; margin: 0 0 .5em; line-height: 1.3; }
+.oknapper { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: .8rem; }
+.okn { font-size: 1.1rem; font-weight: 700; min-height: 52px; padding: .5rem 1.2rem; border-radius: 12px; border: 2px solid var(--aksent); background: #fff; color: var(--aksent); cursor: pointer; } .okn.bla { background: var(--aksent); color: #fff; } .okn.rod { background: #b42318; border-color: #b42318; color: #fff; } .okn:disabled { opacity: .45; cursor: default; } .okn.liten { min-height: 42px; font-size: 1rem; padding: .3rem .8rem; }
+.okn:focus-visible, .otype button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+.otid { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; } .opptar { color: #b42318; } .onivaa { flex: 1 1 120px; max-width: 260px; height: 14px; border-radius: 7px; background: #e3e6eb; overflow: hidden; } .onivaa i { display: block; height: 100%; width: 0; background: #2e7d32; }
+.ofast { position: sticky; bottom: 0; z-index: 5; box-shadow: 0 -6px 18px rgba(0,0,0,.12); } .okort audio { width: 100%; margin-top: .7rem; }
+.ofeil { background: #fdecea; border: 1px solid #e0a39d; border-radius: 10px; padding: .7rem .9rem; margin-top: .8rem; } .ofeil:empty { display: none; }
+.odel { border-left: 6px solid #c5ccd6; } .odel.ferdig { border-left-color: #2e7d32; } .odel textarea { width: 100%; min-height: 6.2em; border: 1px solid #8a93a3; border-radius: 8px; padding: .6rem; font-size: 1.1rem; line-height: 1.5; resize: vertical; } .odel .hjelp { color: var(--svak); margin: 0 0 .5rem; }
+.ofagord { display: flex; flex-wrap: wrap; gap: .5rem; } .ofagord label { display: inline-flex; gap: .4rem; align-items: center; background: #eef2f7; border-radius: 8px; padding: .35rem .7rem; cursor: pointer; } .ofagord input { width: 20px; height: 20px; } .ofagord label:has(:checked) { background: #d7ecd9; }
+.osteg { padding-left: 1.4em; margin: .4rem 0 0; } .osteg li { margin-bottom: .35rem; } [hidden] { display: none !important; }
+@media (max-width: 560px) { .otype { grid-template-columns: 1fr; } }

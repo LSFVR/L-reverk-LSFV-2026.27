@@ -1414,6 +1414,7 @@
     var data;
     try {
       data = JSON.parse(blokk.textContent);
+      if (window.MODULVIS && data.aktiviteter) data.aktiviteter = data.aktiviteter.filter(function (d) { return window.MODULVIS.synlig(d.dk); });
     } catch (e) {
       mal.appendChild(lag('div', 'ingenskript',
         '<p>Oppgavene kunne ikke lastes. Meld fra til læreren.</p>'));
@@ -1442,7 +1443,7 @@
       fyll.style.width = (n / data.aktiviteter.length * 100) + '%';
     }
 
-    var dkListe = data.delkapitler || [];
+    var dkListe = (data.delkapitler || []).filter(function (dk) { return !window.MODULVIS || window.MODULVIS.synlig(dk.nr); });
     if (dkListe.length) {
       /* Øveoppgavene er delt inn etter delkapittel: én del per delkapittel,
          med overskrift, egen teller og nummer som «1.3 · 2». */
@@ -1461,7 +1462,7 @@
       hopp.setAttribute('aria-label', 'Hopp til delkapittel');
       mal.appendChild(hopp);
       /* 26.10.2026: ordtrening først i hvert delkapittel, oppsummering til slutt (ordtrening.js) */
-      var ordAlle = (window.ORDTRENING && data.ord) || [];
+      var ordAlle = ((window.ORDTRENING && data.ord) || []).filter(function (o) { return !window.MODULVIS || window.MODULVIS.synlig(o.dk); });
       dkListe.forEach(function (dk) {
         var egne = data.aktiviteter.filter(function (d) { return d.dk === dk.nr; });
         var ordDk = ordAlle.filter(function (o) { return o.dk === dk.nr; });

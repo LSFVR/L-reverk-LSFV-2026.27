@@ -57,11 +57,13 @@
       info.appendChild(document.createTextNode(' ')); info.appendChild(ny);
 
       function vis() {
-        var besvart = 0, ov = [];
+        var besvart = 0, ov = [], antall = 0;
         rader.forEach(function (r) {
           var v = lagret[r.id];
-          if (v) besvart++;
-          if ((v === 'litt' || v === 'ikke') && ov.indexOf(r.dk) < 0) ov.push(r.dk);
+          var synlig = r.celler[0].offsetParent !== null;
+          if (synlig) antall++;
+          if (v && synlig) besvart++;
+          if (synlig && (v === 'litt' || v === 'ikke') && ov.indexOf(r.dk) < 0) ov.push(r.dk);
           r.celler.forEach(function (td, i) {
             var p = v === VALG[i];
             td.classList.toggle('sjvalgt', p);
@@ -70,12 +72,13 @@
             var ru = td.querySelector('.rute'); if (ru) ru.textContent = p ? '✔' : '';
           });
         });
-        var t = 'Du har svart på ' + besvart + ' av ' + rader.length + ' mål.';
+        var t = 'Du har svart på ' + besvart + ' av ' + antall + ' mål.';
         if (ov.length) t += ' Øv mer på: ' + ov.join(', ') + '.';
-        else if (besvart && besvart === rader.length) t += ' Bra! Du kan alt.';
+        else if (besvart && besvart === antall) t += ' Bra! Du kan alt.';
         status.textContent = t;
       }
       vis();
+      document.addEventListener('modulvalg', vis);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
