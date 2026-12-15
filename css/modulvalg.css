@@ -5,7 +5,9 @@
 .modulvalg button{font:inherit;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:.3rem .9rem;cursor:pointer}
 .modulvalg button[aria-pressed="true"]{background:#ffe58a;color:#123252;border-color:#ffe58a}
 /* Modul 3: skjul alt som er laget for modul 4 */
-body.mod3 .bolk-m4, body.mod3 .m4del, body.mod3 .maalgruppe.m4, body.mod3 .m4-ver{display:none !important}
+body.mod3 .bolk-m4, body.mod3 .m4del, body.mod3 .maalgruppe.m4, body.mod3 .m4-ver,
+body.mod3 .skjul-m3:not(section){display:none !important}
+body.mod3 section.skjul-m3 > :not(.dkres){display:none !important}
 /* Modul 4: skjul modul 3-målene. Der et delkapittel har egne modul 4-oppgaver (.m4-ver), skjules modul 3-utgaven */
 body.mod4 .maalgruppe:not(.m4){display:none !important}
 body.mod4 section.har-m4 .oppgavebolk:not(.m4-ver):not(.bolk-m4){display:none !important}
@@ -23,9 +25,11 @@ ol.fasit.m4nr > li::before{ content: attr(data-nr) "."; left: -2.9rem; width: 2.
 .oppgavefig{margin:8px 0 6px;padding:0;}
 .oppgavefig svg{display:block;max-width:100%;height:auto;}
 
-/* Delkapitler som hører til den andre modulen (se js/modulkart.js) */
-.modul-skjult{display:none !important}
-.modulbro{margin:1rem auto;max-width:60rem;padding:.7rem 1rem;border-left:5px solid #123252;background:#eef3f8;color:#123252;border-radius:.4rem;font-size:.95rem;line-height:1.45}
-.modulbro p{margin:0}
-p.dkbro{margin:.6rem 0 1rem;max-width:none}
-@media print{.modulbro{display:none}}
+/* små KI-illustrasjoner ved tekstoppgaver i matematikk */
+figure.oppgavefig.oppgavefoto{float:right;width:var(--fw,4cm);max-width:42%;margin:2px 0 6px 14px;text-align:center;}
+figure.oppgavefoto img{display:block;width:100%;height:auto;border-radius:8px;}
+figure.oppgavefoto figcaption{font-size:.68rem;color:#6b7785;margin-top:2px;line-height:1.2;}
+.foto-slutt{display:block;clear:both;height:0;}
+
+li.medfoto > ul.deloppgaver{ margin-right: var(--rm, 5cm); }
+@media (max-width:520px){figure.oppgavefig.oppgavefoto{width:26%;margin-left:10px;}li.medfoto > ul.deloppgaver{margin-right:0;}}
