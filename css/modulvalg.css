@@ -20,3 +20,7 @@ ol.fasit.m4nr{ padding-left: 2.9rem; }
 ol.fasit.m4nr > li::before{ content: attr(data-nr) "."; left: -2.9rem; width: 2.5rem; }
 .fasit-m4{ margin-top: 1rem; padding-top: .4rem; border-top: 1px dashed #b8c7c5; }
 .fasit-m4 h4{ margin: .4rem 0 .2rem; color: var(--teal, #1d6b66); font-size: 1rem; }
+
+/* Figurer til oppgaver */
+.oppgavefig{margin:8px 0 6px;padding:0;}
+.oppgavefig svg{display:block;max-width:100%;height:auto;}
