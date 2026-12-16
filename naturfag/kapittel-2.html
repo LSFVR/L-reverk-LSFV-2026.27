@@ -4648,7 +4648,7 @@
   // ---------- tekst og utvalg (samme regler brukes når manuset til innlesing lages) ----------
   function tekstFra(el) {
     var k = el.cloneNode(true);
-    k.querySelectorAll('.lytt-knapp, svg, script, style, .svar, .fasit, .media-papir, [aria-hidden="true"]').forEach(function (x) { x.remove(); });
+    k.querySelectorAll('.lytt-knapp, svg, script, style, .svar, .fasit, .media-papir, .oppgavefoto, [aria-hidden="true"]').forEach(function (x) { x.remove(); });
     return (k.innerText || k.textContent || '').replace(/\s+/g, ' ').trim();
   }
   function ordkortTekst(k, fn) {
@@ -4659,7 +4659,7 @@
   // filer koblingen). taleFra() legger inn pauser der siden har tabellceller, punkter og linjeskift,
   // leser brøker som «3 firedeler» og «a)» som «a:». lag_lytt_manus.py gjør i tillegg tall og
   // formler om til ord før teksten sendes til ElevenLabs.
-  var UTEN = '.lytt-knapp, svg, script, style, .svar, .fasit, .media-papir, [aria-hidden="true"]';
+  var UTEN = '.lytt-knapp, svg, script, style, .svar, .fasit, .media-papir, .oppgavefoto, [aria-hidden="true"]';
   var BROKORD = { 2: ['halv', 'halve'], 3: ['tredjedel', 'tredjedeler'], 4: ['firedel', 'firedeler'],
     5: ['femdel', 'femdeler'], 6: ['seksdel', 'seksdeler'], 7: ['sjudel', 'sjudeler'], 8: ['åttedel', 'åttedeler'],
     9: ['nidel', 'nideler'], 10: ['tidel', 'tideler'], 12: ['tolvdel', 'tolvdeler'], 100: ['hundredel', 'hundredeler'],
