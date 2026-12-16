@@ -5,7 +5,7 @@
 .modulvalg button{font:inherit;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:.3rem .9rem;cursor:pointer}
 .modulvalg button[aria-pressed="true"]{background:#ffe58a;color:#123252;border-color:#ffe58a}
 /* Modul 3: skjul alt som er laget for modul 4 */
-body.mod3 .bolk-m4, body.mod3 .m4del, body.mod3 .maalgruppe.m4, body.mod3 .m4-ver,
+body.mod3 .bolk-m4:not(.vis-m3), body.mod3 .maalgruppe.m4, body.mod3 .m4-ver:not(.vis-m3),
 body.mod3 .skjul-m3:not(section){display:none !important}
 body.mod3 section.skjul-m3 > :not(.dkres){display:none !important}
 /* Modul 4: skjul modul 3-målene. Der et delkapittel har egne modul 4-oppgaver (.m4-ver), skjules modul 3-utgaven */
@@ -33,3 +33,19 @@ figure.oppgavefoto figcaption{font-size:.68rem;color:#6b7785;margin-top:2px;line
 
 li.medfoto > ul.deloppgaver{ margin-right: var(--rm, 5cm); }
 @media (max-width:520px){figure.oppgavefig.oppgavefoto{width:26%;margin-left:10px;}li.medfoto > ul.deloppgaver{margin-right:0;}}
+
+/* Delkapitler som hører til den andre modulen (se js/modulkart.js). IKKE FJERN: uten disse linjene viser «Modul 3» og «Modul 4» alt. */
+.modul-skjult{display:none !important}
+.modulbro{margin:1rem auto;max-width:60rem;padding:.7rem 1rem;border-left:5px solid #123252;background:#eef3f8;color:#123252;border-radius:.4rem;font-size:.95rem;line-height:1.45}
+.modulbro p{margin:0}
+p.dkbro{margin:.6rem 0 1rem;max-width:none}
+@media print{.modulbro{display:none}}
+
+/* modulmerker på overskrifter og i «I dette kapitlet», som i boka */
+h2.mmk::after, ol.delkapitler li.mmk::after{display:inline-block;font:700 .72rem/1 system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase;padding:.28rem .55rem;border-radius:999px;vertical-align:middle;white-space:nowrap;margin-left:.6rem}
+ol.delkapitler li.mmk::after{font-size:.62rem;padding:.2rem .45rem;flex:none;align-self:center}
+h2.mm3::after, ol.delkapitler li.mm3::after{content:"Modul 3";background:#e3edfb;color:#1b4f9c;border:1px solid #1b4f9c}
+h2.mm4::after, ol.delkapitler li.mm4::after{content:"Modul 4";background:#e0f3ee;color:#0f6a58;border:1px solid #0f6a58}
+h2.mmf::after, ol.delkapitler li.mmf::after{content:"Modul 3 og 4";background:#efe8f8;color:#5b3a8c;border:1px solid #5b3a8c}
+/* faste oppgavenummer når noen oppgaver er skjult */
+ol.oppgaver > li[data-fnr]::before{content:attr(data-fnr) "."}

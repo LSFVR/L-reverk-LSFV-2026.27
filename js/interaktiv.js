@@ -1316,7 +1316,7 @@
 
     var hode = lag('div', 'hode');
     hode.appendChild(lag('span', 'nr', 'Oppgave ' + nr));
-    if (d.m4) hode.appendChild(lag('span', 'm4merke', 'Modul 4'));
+    if (d.m4) hode.appendChild(lag('span', 'm4merke', window.MODULVIS && window.MODULVIS.type(String(d.dk)) === '3' ? 'Ekstra' : 'Modul 4'));
     hode.appendChild(lag('p', 'oppgave', vis(d.oppgave)));
     var merke = lag('span', 'merke', '✔');
     merke.setAttribute('aria-hidden', 'true');
@@ -1414,7 +1414,8 @@
     var data;
     try {
       data = JSON.parse(blokk.textContent);
-      if (window.MODULVIS && data.aktiviteter) data.aktiviteter = data.aktiviteter.filter(function (d) { return window.MODULVIS.synlig(d.dk); });
+      var alleAkt = data.aktiviteter || [];
+      if (window.MODULVIS && data.aktiviteter) data.aktiviteter = data.aktiviteter.filter(function (d) { return window.MODULVIS.synligAkt(d, alleAkt); });
     } catch (e) {
       mal.appendChild(lag('div', 'ingenskript',
         '<p>Oppgavene kunne ikke lastes. Meld fra til læreren.</p>'));
